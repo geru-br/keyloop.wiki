@@ -25,37 +25,36 @@ Não. Vamos retornar o cookie setado pelo pyramid como `id` do response. No endp
 _TODO:_ entender como funciona o [unauthenticated_userid](https://docs.pylonsproject.org/projects/pyramid/en/latest/api/authentication.html#pyramid.authentication.AuthTktAuthenticationPolicy.authenticated_userid) do pyramid security para utilizá-lo nesse endpoint. Devemos conseguir recuperar o `username` de um Identity dado um request (exemplo de utilização no [loans-request](https://github.com/geru-br/geru-loans-request/blob/qa/tropicalista/__init__.py#L52)).
 
 
-Faz sentido o 'id' da chamada GET /auth-session/{id} ser o 'id' do identity?
+**6.** Faz sentido o 'id' da chamada GET /auth-session/{id} ser o 'id' do identity?
     Não precisaremos persistir o id do auth-session
 
-Teremos REALMS dinâmicos?
+**7.**Teremos REALMS dinâmicos?
     Por enquanto não vamos nos preocupar com isso
 
     Ideia para futuro: teremos uma tabela de reinos. O keyloop terá uma única tabela (reinos)
 
-MERCHANTS-16: Gerenciamento de reinos (CRUD). No MVP, os REALMS não serão fixos?
+**8.**MERCHANTS-16: Gerenciamento de reinos (CRUD). No MVP, os REALMS não serão fixos?
     Por enquanto não precisaremos nos preocupar com isso. Deletar essa subtask
 
-MERCHANTS-14: Criar endpoint de gerenciamento das permissões de usuário
+**9.**MERCHANTS-14: Criar endpoint de gerenciamento das permissões de usuário
     Faremos um CRUD das permissões utilizando um modelo parecido com o que o GG fez?
 
-Porque ter um playground no GIP? O do keyloop já não é o suficiente?
+**10.**Porque ter um playground no GIP? O do keyloop já não é o suficiente?
     O GIP precisa de um playground, pois o playground do keyloop não possui os detalhes da tabela 'User' (geru-loans-request) à qual ele se plugará
 
-Porque ter um pacote 'ext' no keyloop? Utilização para o playground?
+**11.**Porque ter um pacote 'ext' no keyloop? Utilização para o playground?
     Ele é utilizado pelo playground, mas também conterá toda a implementação funcional do GIP.
     
     O GIP é a infraestrutura onde instalaremos o keyloop. Ele terá terraform, manifestos do kubernetes, etc...
     O ext.pyramid do keyloop vai ter uma implementação funcional do GIP.
 
-FUTURO:
-    - Inserir atributo 'token' no Identity que exigirá o recebimento de um token válido para finalizar a criação.
+## FUTURO:
+Inserir atributo 'token' no Identity que exigirá o recebimento de um token válido para finalizar a criação do identity.
 
-==============
-TODO:
-    - GET /identities/id pega i 'id' do validated
-    - Adicionar response schema 204 para o DELETE /identities/id e validar no jsonapi qual o padrão desse código (responde body vazio, etc...)
-    - Revisar o response schema do PUT /identities/id
-    - POST /auth-session deve utilizar schemas para validar PATH e BODY (validate_realm_and_id e validate_login)
-    - Remover status_code/assertions dos testes
-    - Adicionar atributo 'uuid' ao AuthSession e corrigir testes para que contenham o 'id' na resposta do auth-session
+## TODO:
+* GET /identities/id pega i 'id' do validated
+* Adicionar response schema 204 para o DELETE /identities/id e validar no jsonapi qual o padrão desse código (responde body vazio, etc...)
+* Revisar o response schema do PUT /identities/id
+* POST /auth-session deve utilizar schemas para validar PATH e BODY (validate_realm_and_id e validate_login)
+* Remover status_code/assertions dos testes
+* Adicionar atributo 'uuid' ao AuthSession e corrigir testes para que contenham o 'id' na resposta do auth-session
