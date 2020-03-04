@@ -1,24 +1,29 @@
-/PUT identities/id tem um schema muito parecido com required=True
-    - Pesquisar como alterar dinamicamente se o atributo é obrigatório ou não.
-    Caso não seja possível, utilizar herança para concentrar atributos comuns em um 'BaseSchema'
+Dúvidas referentes ao [estado atual](https://github.com/geru-br/keyloop/tree/3a2da5ba0a94795aba3f89ec4a0ad453236feaf1) da branch development e pontos levantados para uniformizar as implementações adicionadas pelos PRs [#6](https://github.com/geru-br/keyloop/pull/6) e [#11](https://github.com/geru-br/keyloop/pull/11).
 
-Precisamos de um GET /identities (lista identidades cadastradas)?
-    Não
+## Questões
 
-Permissões foram simplificadas como um atributo do tipo lista dentro do identity. Como podemos melhorar essa abstração?
-    Podemos deixar assim
+**1.** Endpont PUT `/identities/{id}` tem um schema muito parecido com os POST `/identities`. Como melhorar isso?
 
-POST /auth-session deve ter nível de detalhe do identity? (ver teste test_post_auth_session_calls_registered_identity_source)
-    Ótima maneira de representação
+Pesquisar como alterar dinamicamente os atributos `username` e `password` para alterar a obrigatoriedade. Caso não seja possível, utilizar herança para concentrar atributos comuns em um 'BaseSchema'.
 
-Iremos persistir a criação de auth-session? O POS /auth-session deve retornar um 'id' do cookie de sessão?
-Isso é importante, pois utilizaremos esse mesmo 'id' para fazer um GET /auth-session/{id}
-    Vamos retornar o cookie setado pelo pyramid. No futuro, talvez retorne um JWT do cookie setado na sessão.
+**2.** Precisamos de um GET /identities (lista identidades cadastradas)?
 
-    TODO: adicionar chamada 'unauthenticated_userid' para recuperar o username e o identity de maneira correta
+Não.
 
-    Entender como funciona o 'unauthenticated_userid' do pyramid security. Talvez, o authentication policy sabe buscar no request
-    o que o remember setou.
+**3.** Permissões foram simplificadas como um atributo do tipo lista dentro do `Identity`. Como podemos melhorar essa abstração?
+
+Por enquanto deixaremos assim.
+
+**4.** Endpoint POST `/auth-session` deve ter nível de detalhe do identity? (ver teste test_post_auth_session_calls_registered_identity_source)
+
+Ótima maneira de representação. Já está seguindo o padrão jsonapi e deve ser replicado para dos os outros endpoints
+
+**5.** Iremos persistir a criação de auth-session? O POST `/auth-session` deve retornar um 'id' do cookie de sessão? Isso é importante, pois utilizaremos esse mesmo 'id' para fazer um GET /auth-session/{id}
+
+Não. Vamos retornar o cookie setado pelo pyramid como `id` do response. No endpoint de GET passaremos o `id` ele deve ser capaz de recuperar o Identity dado o request. No futuro, talvez devemos retornar um JWT do cookie setado na sessão ao invés do cookie, mas por enquanto vamos simplificar.
+
+_TODO:_ entender como funciona o [unauthenticated_userid](https://docs.pylonsproject.org/projects/pyramid/en/latest/api/authentication.html#pyramid.authentication.AuthTktAuthenticationPolicy.authenticated_userid) do pyramid security para utilizá-lo nesse endpoint. Devemos conseguir recuperar o `username` de um Identity dado um request (exemplo de utilização no [loans-request](https://github.com/geru-br/geru-loans-request/blob/qa/tropicalista/__init__.py#L52)).
+
 
 Faz sentido o 'id' da chamada GET /auth-session/{id} ser o 'id' do identity?
     Não precisaremos persistir o id do auth-session
