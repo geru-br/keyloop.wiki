@@ -28,21 +28,21 @@ _TODO:_ entender como funciona o [unauthenticated_userid](https://docs.pylonspro
 **6.** Faz sentido o 'id' da chamada GET /auth-session/{id} ser o 'id' do identity?
     Não precisaremos persistir o id do auth-session
 
-**7.**Teremos REALMS dinâmicos?
+**7.** Teremos REALMS dinâmicos?
     Por enquanto não vamos nos preocupar com isso
 
     Ideia para futuro: teremos uma tabela de reinos. O keyloop terá uma única tabela (reinos)
 
-**8.**MERCHANTS-16: Gerenciamento de reinos (CRUD). No MVP, os REALMS não serão fixos?
+**8.** MERCHANTS-16: Gerenciamento de reinos (CRUD). No MVP, os REALMS não serão fixos?
     Por enquanto não precisaremos nos preocupar com isso. Deletar essa subtask
 
-**9.**MERCHANTS-14: Criar endpoint de gerenciamento das permissões de usuário
+**9.** MERCHANTS-14: Criar endpoint de gerenciamento das permissões de usuário
     Faremos um CRUD das permissões utilizando um modelo parecido com o que o GG fez?
 
-**10.**Porque ter um playground no GIP? O do keyloop já não é o suficiente?
+**10.** Porque ter um playground no GIP? O do keyloop já não é o suficiente?
     O GIP precisa de um playground, pois o playground do keyloop não possui os detalhes da tabela 'User' (geru-loans-request) à qual ele se plugará
 
-**11.**Porque ter um pacote 'ext' no keyloop? Utilização para o playground?
+**11.** Porque ter um pacote 'ext' no keyloop? Utilização para o playground?
     Ele é utilizado pelo playground, mas também conterá toda a implementação funcional do GIP.
     
     O GIP é a infraestrutura onde instalaremos o keyloop. Ele terá terraform, manifestos do kubernetes, etc...
