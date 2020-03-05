@@ -1,4 +1,4 @@
-Dúvidas referentes ao [estado atual](https://github.com/geru-br/keyloop/tree/3a2da5ba0a94795aba3f89ec4a0ad453236feaf1) da branch development e pontos levantados para uniformizar as implementações adicionadas pelos PRs [#6](https://github.com/geru-br/keyloop/pull/6) e [#11](https://github.com/geru-br/keyloop/pull/11).
+Dúvidas referentes ao [estado atual](https://github.com/geru-br/keyloop/tree/3a2da5ba0a94795aba3f89ec4a0ad453236feaf1) da branch development e pontos levantados para uniformizar as implementações adicionadas pelos PRs [#6](https://github.com/geru-br/keyloop/pull/6) e [#11](https://github.com/geru-br/keyloop/pull/11). Tais questões são fundamentais para entregarmos a estória [MERCHANTS-10](https://geruteam.atlassian.net/browse/MERCHANTS-10).
 
 ## Questões
 
